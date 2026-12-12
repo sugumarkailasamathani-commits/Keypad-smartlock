@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Sugumar",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 83.4,
+      "left": -219.4,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -50, "left": 303.2, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -214.4,
+      "left": -176.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 105.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -98.7,
+      "left": 177.3,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "keypad1:R1", "uno:9", "green", [ "v48", "h-144", "v-124.8" ] ],
+    [ "keypad1:R2", "uno:8", "green", [ "v76.8", "h-163.6", "v-144", "h-19.2" ] ],
+    [ "keypad1:R3", "uno:7", "green", [ "v96", "h-182.7", "v-144", "h-9.6" ] ],
+    [ "keypad1:R4", "uno:6", "green", [ "v115.2", "h-201.8", "v-9.6" ] ],
+    [ "keypad1:C1", "uno:5", "green", [ "v134.4", "h-230.5", "v-163.2" ] ],
+    [ "keypad1:C2", "uno:4", "green", [ "v144", "h-249.6", "v-163.2" ] ],
+    [ "keypad1:C3", "uno:3", "green", [ "v153.6", "h-268.95", "v-163.2" ] ],
+    [ "keypad1:C4", "uno:2", "green", [ "v163.2", "h-288.3", "v0", "h0", "v-163.2" ] ],
+    [ "lcd1:GND", "uno:GND.2", "black", [ "h-124.8", "v393.6" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h-115.2", "v364.9" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h-105.6", "v451.4" ] ],
+    [ "lcd1:SCL", "uno:A5", "green", [ "h-96", "v461.1" ] ],
+    [ "servo1:PWM", "uno:10", "green", [ "h-9.6", "v86.6" ] ],
+    [ "servo1:V+", "uno:VIN", "red", [ "h-48", "v-76.7", "h-288", "v0" ] ],
+    [ "servo1:GND", "uno:GND.3", "black", [ "h-38.4", "v-86.4", "h-288", "v220.8" ] ],
+    [ "bz1:1", "uno:GND.1", "green", [ "h-124.8", "v230.4" ] ],
+    [ "bz1:2", "uno:12", "green", [ "h-115.2", "v230" ] ]
+  ],
+  "dependencies": {}
+}
